@@ -6,8 +6,19 @@ async function showAccess(){
             root.innerHTML=`<section class="panel">${brand()}<h2>خدمة الدخول غير متاحة</h2><p>يُرجى مراجعة مسؤول النظام لتفعيل الاتصال.</p></section>`;
             return;
         }
-        const target=new URL(configured);target.searchParams.set('portal',portal);
-        location.replace(target.href);return;
+        const target = new URL(configured);
+        if (admin) target.searchParams.set('portal', 'admin');
+        const title = admin ? 'دخول الإدارة' : 'دخول المندوب';
+        root.innerHTML = `<section class="panel">
+            ${brand()}
+            <h1>${title}</h1>
+            <div class="actions"><a class="button primary" href="${esc(target.href)}">فتح شاشة الدخول</a></div>
+            <details class="section">
+                <summary>تعذّر فتح شاشة الدخول؟</summary>
+                <p>إذا ظهرت رسالة من Google Drive، افتح رابط الدخول في نافذة خاصة لتجربة اتصال منفصل عن حسابات Google المفتوحة.</p>
+            </details>
+        </section>`;
+        return;
     }
     const setup=admin && await rpc('needsAdminSetup');
     const title=setup?'إنشاء حساب المدير':admin?'دخول الإدارة':'دخول المندوب';
